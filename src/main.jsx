@@ -7,7 +7,16 @@ import { BrowserRouter } from 'react-router-dom';
 import { ToastContainer } from "react-toastify";
 
 import "react-toastify/dist/ReactToastify.css";
+import { registerSW } from "virtual:pwa-register";
+registerSW({
+  onNeedRefresh() {
+    console.log("Versi baru tersedia.");
+  },
 
+  onOfflineReady() {
+    console.log("Kasir App siap digunakan secara offline.");
+  },
+});
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
